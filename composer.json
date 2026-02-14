@@ -1,0 +1,11 @@
+{
+    "name": "pongs/projectwebapp",
+    "autoload": {
+        "psr-4": {
+            "Pongs\\Projectwebapp\\": "src/"
+        }
+    },
+    "require": {
+        "mongodb/mongodb": "^1.21"
+    }
+}

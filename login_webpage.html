@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login Web Page</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url("bus_cover.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .wrapper {
+            width: 50%;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type=text], input[type=password] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #9d9d9d;
+            box-sizing: border-box;
+            border-radius: 20px;
+        }
+
+        button {
+            background-color: #f28715;
+            color: #ffffff;
+            padding: 14px 20px;
+            margin: 8px 0;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #f25015;
+        }
+
+        .cancelbutton {
+            width: auto;
+            padding: 10px 18px;
+            background-color: #f00;
+        }
+
+        .login_container {
+            border-radius: 10px;
+            padding: 20px;
+            background-color: rgb(240, 244, 248);
+            box-shadow: 0px 0px 5px rgb(0, 0, 0);
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        span.password {
+            float: right;
+            padding: 16px 0 0 0;
+        }
+
+        @media screen and (max-width: 300px) {
+            span.password {
+                display: block;
+                float: none;
+            }
+
+            .cancelbutton {
+                width: 100%;
+            }
+        }
+
+        h1 {
+            text-align: center;
+            text-shadow: #f28715;
+        }
+
+        .containerregister {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Login To Buy Bus Ticket To Tour</h1>
+        <div class="login_container">
+            <label for="username"><b>Username</b></label>
+            <input type="text" id="username" placeholder="Enter Username" required>
+
+            <label for="password"><b>Password</b></label>
+            <input type="password" id="password" placeholder="Enter Password" required>
+
+            <button onclick="login()">Login</button>
+            <label>
+                <input type="checkbox" checked="checked">Remember me
+            </label>
+        </div>
+
+        <div class="container">
+            <button type="button" class="cancelbutton">Cancel</button>
+            <span class="password">Forgot <a href="#">password?</a></span>
+        </div>
+        <div class="containerregister">
+            <p>Don't have an account? <a href="register_webpage.html">Click Here</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector("form").addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const username = document.querySelector("#username").value;
+            const password = document.querySelector("#password").value;
+
+            const response = await fetch("http://tenergyz.great-site.net/login.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password }),
+            });
+
+            const data = await response.json();
+            alert(data.message);
+
+            if (data.message.includes("success")) {
+            window.location.href = "selectedBus_webpage.html";
+            }
+        });
+    </script>
+</body>
+</html>

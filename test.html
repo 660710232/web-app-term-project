@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register - Bus Ticket</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; text-align: center; }
+        form { border: 3px solid #ffffff; width: 70%; margin: auto; padding: 20px; background-color: rgb(240, 244, 248); box-shadow: 0px 0px 10px rgb(0, 0, 0); border-radius: 10px; }
+        input[type=text], input[type=password] { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #9d9d9d; border-radius: 20px; box-sizing: border-box; }
+        button { background-color: #f28715; color: #ffffff; padding: 14px 20px; border: none; cursor: pointer; width: 100%; margin: 8px 0; }
+        button:hover { background-color: #f25015; }
+        .cancelbutton { background-color: red; padding: 10px 18px; width: auto; }
+        .switch-container { margin-top: 20px; }
+        a { color: dodgerblue; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="head">
+        <img src="bus_cover.png" alt="bus_cover">
+    </div>
+
+    <div id="login-form">
+        <form action="selectedBus_webpage.html" method="post">
+            <h1>Login To Buy Bus Ticket</h1>
+            <label><b>Username</b></label>
+            <input type="text" placeholder="Enter Username" required>
+
+            <label><b>Password</b></label>
+            <input type="password" placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+            <label><input type="checkbox" checked> Remember me</label>
+
+            <div class="switch-container">
+                <button type="button" class="cancelbutton">Cancel</button>
+                <p>Forgot <a href="#">password?</a></p>
+                <p>No account? <a onclick="switchToRegister()">Register here</a></p>
+            </div>
+        </form>
+    </div>
+
+    <div id="register-form" style="display: none;">
+        <form onsubmit="return validatePassword()">
+            <h1>Register For Bus Reserved</h1>
+            <label><b>Username</b></label>
+            <input type="text" placeholder="Enter Username" required>
+
+            <label><b>Password</b></label>
+            <input type="password" id="regpassword" placeholder="Enter Password" required>
+
+            <label><b>Confirm Password</b></label>
+            <input type="password" id="confirmpassword" placeholder="Confirm Password" required>
+
+            <label><b>Name</b></label>
+            <input type="text" placeholder="Enter Name" required>
+
+            <label><b>Lastname</b></label>
+            <input type="text" placeholder="Enter Lastname" required>
+
+            <button type="submit">Register</button>
+
+            <div class="switch-container">
+                <p>Already have an account? <a onclick="switchToLogin()">Sign in</a></p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function switchToRegister() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+        }
+
+        function switchToLogin() {
+            document.getElementById('register-form').style.display = 'none';
+            document.getElementById('login-form').style.display = 'block';
+        }
+
+        function validatePassword() {
+            let pass = document.getElementById("regpassword").value;
+            let confirmPass = document.getElementById("confirmpassword").value;
+            if (pass !== confirmPass) {
+                alert("Passwords do not match!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

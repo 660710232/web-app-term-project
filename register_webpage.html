@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta name="viewpoint" content="width=device-width, initial-scale=1">
+    <title>register web page</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-image: url('bus_cover.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .wrapper {
+            width: 50%;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type=text], input[type=password] {
+            width: 100%;
+            padding: 12px 20px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #9d9d9d;
+            box-sizing: border-box;
+            border-radius: 20px;
+        }
+
+        button {
+            background-color: #f28715;
+            color: #ffffff;
+            padding: 14px 20px;
+            margin: 8px 0;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #f25015;
+        }
+
+        .register_container {
+            border-radius: 10px;
+            padding: 20px;
+            background-color: rgb(240, 244, 248);
+            box-shadow: 0px 0px 10px rgb(0, 0, 0);
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        span.password {
+            float: right;
+            padding: 16px 0 0 0;
+        }
+
+        @media screen and (max-width: 300px) {
+            span.password {
+                display: block;
+                float: none;
+            }
+
+            .cancelbutton {
+                width: 100%;
+            }
+        }
+
+        h1 {
+            text-align: center;
+            text-shadow: #f28715;
+        }
+
+        a {
+            color: dodgerblue;
+        }
+
+        .containersignin {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <form name="registration" for="registerform" id="registerform" action="register.php" method="post">
+            <div class="register_container">
+                <h1>Register For Bus Reserved</h1>
+                <label for="username"><b>Username</b></label>
+                <input type="text" placeholder="Enter Username" name="regusername" id="regusername" required>
+
+                <label for="password"><b>Password</b></label>
+                <input type="password" placeholder="Enter Password" name="regpassword" id="regpassword" required>
+
+                <label for="comfirm-password"><b>Confirm Password</b></label>
+                <input type="password" placeholder="Confirm Password" name="confirmpassword" id="confirmpassword" required>
+
+                <label for="name"><b>Name</b></label>
+                <input type="text" placeholder="Enter Name" name="regname" id="regname" required>
+
+                <label for="lastname"><b>Lastname</b></label>
+                <input type="text" placeholder="Enter Lastname" name="reglastname" id="reglastname" required>
+                <button type="submit" class="register" id="register">Register</button>
+            </div>
+            <div class="containersignin">
+                <p>Already have an ACCOUNT <a href="login_webpage.html">Sign in</a></p>
+            </div>
+        </form>
+    </div>
+    <script>
+        document.querySelector("form").addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const uid = document.querySelector("#regusername");
+            const passid = document.querySelector("#regpassword");
+            const conpassid = document.querySelector("#confirmpassword");
+            const uname = document.querySelector("#regname");
+            const ulast = document.querySelector("#reglastname");
+
+            if (!validateForm(uid, passid, conpassid, uname, ulast)) return;
+
+            const formData = new FormData(event.target);
+            const response = await fetch("register.php", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+            alert(data.message);
+
+            if (data.success) { // เปลี่ยนตรงนี้
+                window.location.href = "login_webpage.html";
+            }
+        });
+
+        function validateForm(uid, passid, conpassid, uname, ulast) {
+            if (!validation_uid(uid)) return false;
+            if (!validation_password(passid)) return false;
+            if (!passwordEqualConfirm(passid, conpassid)) return false;
+            if (!validation_name(uname)) return false;
+            if (!validation_lastname(ulast)) return false;
+            return true;
+        }
+
+        function validation_uid(uid) {
+            let re = /^[\w\S]{8,}$/;
+            if (re.test(uid.value)) {
+                return true;
+            } else {
+                alert("Username should be at least 8 characters and contain only letters, numbers, or underscores.");
+                uid.focus();
+                return false;
+            }
+        }
+
+        function validation_password(passid) {
+            let re = /^[\w]{8,}$/;
+            if (re.test(passid.value)) {
+                return true;
+            } else {
+                alert("Password should be at least 8 characters and contain only letters, numbers, or underscores.");
+                passid.focus();
+                return false;
+            }
+        }
+
+        function validation_name(uname) {
+            let re = /^[A-Za-z]+$/;
+            if (re.test(uname.value)) {
+                return true;
+            } else {
+                alert("Please use English alphabet characters for your name.");
+                uname.focus();
+                return false;
+            }
+        }
+
+        function validation_lastname(ulast) {
+            let re = /^[A-Za-z]+$/;
+            if (re.test(ulast.value)) {
+                return true;
+            } else {
+                alert("Please use English alphabet characters for your lastname.");
+                ulast.focus();
+                return false;
+            }
+        }
+
+        function passwordEqualConfirm(passid, conpassid) {
+            if (passid.value === conpassid.value) {
+                return true;
+            } else {
+                alert("Password and Confirm Password don't match");
+                passid.focus();
+                conpassid.focus();
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
